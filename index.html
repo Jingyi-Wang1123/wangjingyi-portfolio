@@ -60,7 +60,7 @@
   /* ---------- nav ---------- */
   header.nav{
     position:sticky; top:0; z-index:60;
-    background:rgba(243,238,226,.92); backdrop-filter:blur(10px);
+    background:rgba(243,238,226,.97);
     border-bottom:2px solid var(--ink);
   }
   .nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; }
@@ -327,6 +327,8 @@
   #modalImg{ display:none; max-width:100%; max-height:72vh; margin:0 auto; }
   #modalDoc{ display:none; max-height:72vh; overflow-y:auto; border:1.5px solid var(--ink); background:#111; -webkit-overflow-scrolling:touch; }
   #modalDoc img{ width:100%; display:block; }
+  #modalDoc .doc-hint{ color:#ddd; font-size:13px; padding:18px; text-align:center; }
+  #modalDoc img.doc-fail{ min-height:80px; background:#222; border-bottom:1px dashed #555; }
   .modal-head{ display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-top:14px; }
   .modal-head h3{ font-size:22px; font-weight:900; }
   .modal-head .meta{ font-size:13px; color:var(--grey); margin-top:3px; }
@@ -444,15 +446,15 @@
         <div class="tape t1"></div>
         <div class="tape t2"></div>
         <figure class="polaroid p1">
-          <img src="assets/cover-01.jpg" alt="瑞贝庭公寓品牌宣传片封面">
+          <img src="media/cover-01.jpg" alt="瑞贝庭公寓品牌宣传片封面">
           <figcaption class="cap">品牌宣传片 · 已发布</figcaption>
         </figure>
         <figure class="polaroid p2">
-          <img src="assets/cover-02.png" alt="天空的两把火封面">
+          <img src="media/cover-02.jpg" alt="天空的两把火封面">
           <figcaption class="cap">AI 科普动画 · 参赛</figcaption>
         </figure>
         <figure class="polaroid p3">
-          <img src="assets/cover-03.jpg" alt="巧克巧蔻异形屏封面">
+          <img src="media/cover-03.jpg" alt="巧克巧蔻异形屏封面">
           <figcaption class="cap">异形屏 · 进行中</figcaption>
         </figure>
         <span class="sticker pink badge">数字媒体艺术生</span>
@@ -477,7 +479,7 @@
       <p class="sec-desc">混剪整理中，先放一支完整成片。后面会替换成 60 秒个人 reel。</p>
     </div>
     <div class="reel">
-      <video controls preload="none" poster="assets/cover-01.jpg">
+      <video controls preload="none" poster="media/cover-01.jpg">
         <source src="assets/video-01.mp4" type="video/mp4">
       </video>
       <div class="reel-bar">
@@ -506,7 +508,7 @@
         <div class="p-media">
           <span class="p-num">No.01</span><span class="p-tape"></span>
           <div class="p-frame" tabindex="0" role="button" aria-label="播放：瑞贝庭公寓品牌宣传片">
-            <img loading="lazy" src="assets/cover-01.jpg" alt="瑞贝庭公寓品牌宣传片封面">
+            <img loading="lazy" src="media/cover-01.jpg" alt="瑞贝庭公寓品牌宣传片封面">
             <div class="play"><span class="circle">▶</span></div>
           </div>
         </div>
@@ -528,7 +530,7 @@
         <div class="p-media">
           <span class="p-num">No.02</span>
           <div class="p-frame" tabindex="0" role="button" aria-label="播放：天空的两把火">
-            <img loading="lazy" src="assets/cover-02.png" alt="AI 科普动画 天空的两把火 封面">
+            <img loading="lazy" src="media/cover-02.jpg" alt="AI 科普动画 天空的两把火 封面">
             <div class="play"><span class="circle">▶</span></div>
           </div>
         </div>
@@ -550,7 +552,7 @@
         <div class="p-media">
           <span class="p-num">No.03</span><span class="p-tape"></span>
           <div class="p-frame" tabindex="0" role="button" aria-label="播放：巧克巧蔻异形屏">
-            <img loading="lazy" src="assets/cover-03.jpg" alt="巧克巧蔻异形屏封面">
+            <img loading="lazy" src="media/cover-03.jpg" alt="巧克巧蔻异形屏封面">
             <div class="play"><span class="circle">▶</span></div>
           </div>
         </div>
@@ -661,13 +663,13 @@
         <div class="p-media">
           <span class="p-num">No.08</span><span class="p-tape"></span>
           <div class="photo-mosaic">
-            <img loading="lazy" src="assets/dance-1.jpg" alt="永不消失的电波 现场照片 1">
-            <img loading="lazy" src="assets/dance-2.jpg" alt="永不消失的电波 现场照片 2">
-            <img loading="lazy" src="assets/dance-3.jpg" alt="永不消失的电波 现场照片 3">
-            <img loading="lazy" src="assets/dance-4.jpg" alt="永不消失的电波 现场照片 4">
-            <img loading="lazy" src="assets/dance-5.jpg" alt="永不消失的电波 现场照片 5">
-            <img loading="lazy" src="assets/dance-6.jpg" alt="永不消失的电波 现场照片 6">
-            <img loading="lazy" src="assets/dance-7.jpg" alt="永不消失的电波 现场照片 7">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-1.jpg" data-full="media/full/dance-1.jpg" alt="永不消失的电波 现场照片 1">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-2.jpg" data-full="media/full/dance-2.jpg" alt="永不消失的电波 现场照片 2">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-3.jpg" data-full="media/full/dance-3.jpg" alt="永不消失的电波 现场照片 3">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-4.jpg" data-full="media/full/dance-4.jpg" alt="永不消失的电波 现场照片 4">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-5.jpg" data-full="media/full/dance-5.jpg" alt="永不消失的电波 现场照片 5">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-6.jpg" data-full="media/full/dance-6.jpg" alt="永不消失的电波 现场照片 6">
+            <img loading="lazy" decoding="async" src="media/thumbs/dance-7.jpg" data-full="media/full/dance-7.jpg" alt="永不消失的电波 现场照片 7">
           </div>
         </div>
         <div class="p-text">
@@ -852,12 +854,26 @@
       vid.play().catch(function(){});
     } else if(doc){
       var n = parseInt(proj.getAttribute('data-pages') || '0', 10);
+      var hint = document.createElement('p');
+      hint.className = 'doc-hint';
+      hint.textContent = '方案加载中…如果长时间空白，请点下方“下载完整方案 PDF”。';
+      docBox.appendChild(hint);
       for(var i = 1; i <= n; i++){
-        var page = document.createElement('img');
-        page.loading = i > 2 ? 'lazy' : 'eager';
-        page.src = doc + 'page-' + String(i).padStart(2, '0') + '.jpg';
-        page.alt = '方案第 ' + i + ' 页';
-        docBox.appendChild(page);
+        (function(idx){
+          var src = doc + 'page-' + String(idx).padStart(2, '0') + '.jpg';
+          var page = document.createElement('img');
+          page.loading = idx > 2 ? 'lazy' : 'eager';
+          page.decoding = 'async';
+          page.alt = '方案第 ' + idx + ' 页';
+          var tries = 0;
+          page.onerror = function(){
+            if(tries < 2){ tries++; page.src = src + '?retry=' + tries; }
+            else { page.className = 'doc-fail'; page.alt = '第 ' + idx + ' 页加载失败，可下载 PDF 查看'; }
+          };
+          page.onload = function(){ if(hint.parentNode) hint.parentNode.removeChild(hint); };
+          page.src = src;
+          docBox.appendChild(page);
+        })(i);
       }
       docBox.style.display = 'block';
       docBox.scrollTop = 0;
@@ -894,9 +910,9 @@
     proj.querySelectorAll('.photo-mosaic img').forEach(function(im){
       im.setAttribute('tabindex', '0');
       im.setAttribute('role', 'button');
-      im.addEventListener('click', function(){ openImage(proj, im.src); });
+      im.addEventListener('click', function(){ openImage(proj, im.getAttribute('data-full') || im.src); });
       im.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImage(proj, im.src); }
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImage(proj, im.getAttribute('data-full') || im.src); }
       });
     });
   });
