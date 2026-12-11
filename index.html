@@ -849,6 +849,8 @@
     var p = proj.getAttribute('data-pdf');
     var doc = proj.getAttribute('data-doc');
     if(v){
+      var posterImg = proj.querySelector('.p-frame img');
+      if(posterImg){ vid.poster = posterImg.getAttribute('src'); }
       vid.style.display = 'block';
       vid.src = v;
       vid.play().catch(function(){});
