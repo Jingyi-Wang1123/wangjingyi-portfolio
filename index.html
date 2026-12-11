@@ -325,7 +325,8 @@
   .modal-inner{ width:min(1000px,100%); background:var(--paper); border:var(--border); box-shadow:12px 12px 0 var(--pink); padding:18px; }
   #modalVideo{ display:none; width:auto; max-width:100%; max-height:72vh; margin:0 auto; background:#000; }
   #modalImg{ display:none; max-width:100%; max-height:72vh; margin:0 auto; }
-  #modalFrame{ display:none; width:100%; height:72vh; border:1.5px solid var(--ink); background:#fff; }
+  #modalDoc{ display:none; max-height:72vh; overflow-y:auto; border:1.5px solid var(--ink); background:#111; -webkit-overflow-scrolling:touch; }
+  #modalDoc img{ width:100%; display:block; }
   .modal-head{ display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-top:14px; }
   .modal-head h3{ font-size:22px; font-weight:900; }
   .modal-head .meta{ font-size:13px; color:var(--grey); margin-top:3px; }
@@ -567,6 +568,7 @@
       <article class="project" id="w4"
         data-title="林涧疗愈 · 自闭症儿童交互" data-meta="交互设计 · 4 人团队 · 完整方案 PDF"
         data-desc="面向自闭症儿童的 AI 交互场景设计：从用户视角梳理情绪识别、引导反馈场景下的交互路径，输出交互方案。点击打开完整方案。"
+        data-doc="media/hulin/" data-pages="16"
         data-pdf="assets/hulin.pdf">
         <div class="p-media">
           <span class="p-num">No.04</span>
@@ -786,7 +788,7 @@
   <div class="modal-inner">
     <video id="modalVideo" controls playsinline></video>
     <img id="modalImg" alt="作品大图">
-    <iframe id="modalFrame" title="PDF 方案"></iframe>
+    <div id="modalDoc" aria-label="方案文档"></div>
     <div class="modal-head">
       <div><h3 id="modalTitle"></h3><div class="meta" id="modalMeta"></div></div>
       <button class="modal-close" id="modalClose">关闭 ✕</button>
@@ -815,7 +817,7 @@
   var modal = document.getElementById('modal');
   var vid = document.getElementById('modalVideo');
   var img = document.getElementById('modalImg');
-  var frame = document.getElementById('modalFrame');
+  var docBox = document.getElementById('modalDoc');
   var pdfLink = document.getElementById('modalPdfLink');
   var mTitle = document.getElementById('modalTitle');
   var mMeta = document.getElementById('modalMeta');
@@ -824,7 +826,7 @@
   function resetMedia(){
     vid.style.display = 'none'; vid.pause(); vid.removeAttribute('src'); vid.load();
     img.style.display = 'none'; img.removeAttribute('src');
-    frame.style.display = 'none'; frame.removeAttribute('src');
+    docBox.style.display = 'none'; docBox.innerHTML = '';
     pdfLink.style.display = 'none'; pdfLink.removeAttribute('href');
   }
 
@@ -843,15 +845,25 @@
     resetMedia();
     var v = proj.getAttribute('data-video');
     var p = proj.getAttribute('data-pdf');
+    var doc = proj.getAttribute('data-doc');
     if(v){
       vid.style.display = 'block';
       vid.src = v;
       vid.play().catch(function(){});
+    } else if(doc){
+      var n = parseInt(proj.getAttribute('data-pages') || '0', 10);
+      for(var i = 1; i <= n; i++){
+        var page = document.createElement('img');
+        page.loading = i > 2 ? 'lazy' : 'eager';
+        page.src = doc + 'page-' + String(i).padStart(2, '0') + '.jpg';
+        page.alt = '方案第 ' + i + ' 页';
+        docBox.appendChild(page);
+      }
+      docBox.style.display = 'block';
+      docBox.scrollTop = 0;
+      if(p){ pdfLink.style.display = 'inline-block'; pdfLink.href = p; pdfLink.textContent = '下载完整方案 PDF ↗'; }
     } else if(p){
-      frame.style.display = 'block';
-      frame.src = p;
-      pdfLink.style.display = 'inline-block';
-      pdfLink.href = p;
+      pdfLink.style.display = 'inline-block'; pdfLink.href = p; pdfLink.textContent = '打开方案 PDF ↗';
     } else { return; }
     fillText(proj); showModal();
   }
